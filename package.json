@@ -5,6 +5,7 @@
   "author": "futakuchi-eitaro",
   "type": "module",
   "module": "index.ts",
+  "packageManager": "bun@1.4.4",
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
     "@google/clasp": "^3.4.1",

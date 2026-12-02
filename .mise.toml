@@ -1,3 +1,5 @@
 # bunx clasp が Node を参照するため、プロジェクト配下で Node バージョンを解決する
 [tools]
 node = "24"
+# ビルド・テスト・clasp 操作で使う Bun のバージョンを固定する
+bun = "1.4.4"
