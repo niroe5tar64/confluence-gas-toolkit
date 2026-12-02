@@ -4,6 +4,11 @@
 
 フォーマットは [Keep a Changelog](https://keepachangelog.com/ja/1.0.0/) に基づいています。
 
+## [Unreleased]
+
+### Removed
+- 未使用だった更新サマリー通知ジョブ (`confluenceUpdateSummaryJob`) と関連コード・設定を削除
+
 ## [0.1.2] - 2026-02-04
 
 ### Added

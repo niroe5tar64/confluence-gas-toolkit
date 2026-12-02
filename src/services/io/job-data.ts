@@ -8,7 +8,6 @@ const logger = createLogger("JobData");
 const JOB_DATA_PROPERTY_KEYS: Record<JobDataFileName, string> = {
   "confluence-update-notify-job.json": "JOB_DATA_UPDATE_NOTIFY",
   "confluence-create-notify-job.json": "JOB_DATA_CREATE_NOTIFY",
-  "confluence-summary-job.json": "JOB_DATA_SUMMARY",
 } as const;
 
 function jobDataPropertyKey(fileName: JobDataFileName): string {
@@ -60,7 +59,7 @@ function defaultJobData(): JobData {
  *
  * - デフォルトのポーリング情報は `defaultJobData` 関数で生成されます。
  * - ローカル: 環境別ディレクトリ (`IO_CONFIG.dataDir`) 内のファイルに保存。
- * - GAS: Script Properties に保存（キーは JOB_DATA_UPDATE_NOTIFY / JOB_DATA_CREATE_NOTIFY / JOB_DATA_SUMMARY）。
+ * - GAS: Script Properties に保存（キーは JOB_DATA_UPDATE_NOTIFY / JOB_DATA_CREATE_NOTIFY）。
  *
  * @param {Partial<JobData>} partialJobData - 更新するポーリング情報の一部。
  *   - 指定されたプロパティのみが既存の情報に上書きされます。
@@ -106,7 +105,7 @@ export function updateJobData(partialJobData: Partial<JobData>, fileName: JobDat
  * ファイルの内容が `JobData` 型に適合しない場合は `null` を返します。
  *
  * - ローカル: 環境別ディレクトリ (`IO_CONFIG.dataDir`) 内のファイルから読み取り。
- * - GAS: Script Properties から読み取り（キーは JOB_DATA_UPDATE_NOTIFY / JOB_DATA_CREATE_NOTIFY / JOB_DATA_SUMMARY）。
+ * - GAS: Script Properties から読み取り（キーは JOB_DATA_UPDATE_NOTIFY / JOB_DATA_CREATE_NOTIFY）。
  * - 存在しない場合や内容が不正な場合は `null` を返します。
  *
  * @param {JobDataFileName} fileName - 読み取るポーリング情報のファイル名。

@@ -80,7 +80,7 @@ describe("getConfluenceClient", () => {
       });
 
       const client1 = getConfluenceClient("confluenceUpdateNotifyJob");
-      const client2 = getConfluenceClient("confluenceUpdateSummaryJob");
+      const client2 = getConfluenceClient("confluenceCreateNotifyJob");
       expect(client1).not.toBe(client2);
     });
   });

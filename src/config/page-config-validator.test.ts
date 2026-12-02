@@ -71,10 +71,6 @@ describe("isPageConfigRecord", () => {
         rootPageIds: ["123"],
         spaceKey: "SPACE_A",
       },
-      confluenceUpdateSummaryJob: {
-        rootPageIds: ["456"],
-        spaceKey: "SPACE_B",
-      },
       confluenceCreateNotifyJob: {
         rootPageIds: ["789"],
         spaceKey: "SPACE_C",
@@ -89,7 +85,7 @@ describe("isPageConfigRecord", () => {
         rootPageIds: ["123"],
         spaceKey: "SPACE_A",
       },
-      // confluenceUpdateSummaryJob と confluenceCreateNotifyJob がない
+      // confluenceCreateNotifyJob がない
     };
     expect(isPageConfigRecord(invalidRecord)).toBe(false);
   });
@@ -99,10 +95,6 @@ describe("isPageConfigRecord", () => {
       confluenceUpdateNotifyJob: {
         rootPageIds: "not-an-array", // 配列でない
         spaceKey: "SPACE_A",
-      },
-      confluenceUpdateSummaryJob: {
-        rootPageIds: ["456"],
-        spaceKey: "SPACE_B",
       },
       confluenceCreateNotifyJob: {
         rootPageIds: ["789"],
@@ -131,10 +123,6 @@ describe("validatePageConfigs", () => {
       confluenceUpdateNotifyJob: {
         rootPageIds: ["123"],
         spaceKey: "SPACE_A",
-      },
-      confluenceUpdateSummaryJob: {
-        rootPageIds: ["456"],
-        spaceKey: "SPACE_B",
       },
       confluenceCreateNotifyJob: {
         rootPageIds: ["789"],
@@ -178,10 +166,6 @@ describe("validatePageConfigs", () => {
         rootPageIds: "not-an-array",
         spaceKey: "SPACE_A",
       },
-      confluenceUpdateSummaryJob: {
-        rootPageIds: ["456"],
-        spaceKey: "SPACE_B",
-      },
       confluenceCreateNotifyJob: {
         rootPageIds: ["789"],
         spaceKey: "SPACE_C",
@@ -198,10 +182,6 @@ describe("validatePageConfigs", () => {
         rootPageIds: ["123", 456],
         spaceKey: "SPACE_A",
       },
-      confluenceUpdateSummaryJob: {
-        rootPageIds: ["456"],
-        spaceKey: "SPACE_B",
-      },
       confluenceCreateNotifyJob: {
         rootPageIds: ["789"],
         spaceKey: "SPACE_C",
@@ -217,10 +197,6 @@ describe("validatePageConfigs", () => {
       confluenceUpdateNotifyJob: {
         rootPageIds: ["123"],
         // spaceKey がない
-      },
-      confluenceUpdateSummaryJob: {
-        rootPageIds: ["456"],
-        spaceKey: "SPACE_B",
       },
       confluenceCreateNotifyJob: {
         rootPageIds: ["789"],

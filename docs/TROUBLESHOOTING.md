@@ -136,7 +136,7 @@
 
 ### ポーリング日時の保存先（GAS）
 
-GAS 上では前回ポーリング日時は **Script Properties** に保存されています。キーは `JOB_DATA_UPDATE_NOTIFY` / `JOB_DATA_CREATE_NOTIFY` / `JOB_DATA_SUMMARY`。GAS エディタの「プロジェクトの設定」→「スクリプト プロパティ」で確認・手動編集できます。
+GAS 上では前回ポーリング日時は **Script Properties** に保存されています。キーは `JOB_DATA_UPDATE_NOTIFY` / `JOB_DATA_CREATE_NOTIFY`。GAS エディタの「プロジェクトの設定」→「スクリプト プロパティ」で確認・手動編集できます。
 
 ## ビルド・デプロイ関連
 
@@ -244,7 +244,6 @@ A: 以下を確認してください：
 
 A: `src/services/confluence-slack/` 内のファイルを編集してください：
 - `message-payload.ts`: 個別通知のフォーマット
-- `summary-payload.ts`: サマリー通知のフォーマット
 
 ## サポート
 

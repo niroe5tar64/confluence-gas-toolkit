@@ -1,5 +1,5 @@
 import { describe, expect, it, spyOn } from "bun:test";
-import type { JobExecutableCondition } from "~/types";
+import type { JobExecutableCondition, JobName } from "~/types";
 import { isJobExecutionAllowed, isJobExecutionTime } from "./job-execution-check";
 
 const OriginalDate = Date;
@@ -233,9 +233,9 @@ describe("isJobExecutionAllowed", () => {
   });
 
   describe("ポリシーが未定義のジョブ", () => {
-    it("should return true for confluenceUpdateSummaryJob (no policy defined)", () => {
+    it("should return true for a job without policy", () => {
       // ポリシー未定義のジョブは常に実行可能
-      expect(isJobExecutionAllowed("confluenceUpdateSummaryJob")).toBe(true);
+      expect(isJobExecutionAllowed("undefinedPolicyJob" as JobName)).toBe(true);
     });
   });
 });

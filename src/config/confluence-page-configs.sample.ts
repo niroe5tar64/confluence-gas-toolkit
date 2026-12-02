@@ -17,10 +17,6 @@ export const CONFLUENCE_PAGE_CONFIGS: Record<JobName, PageConfig> = {
     rootPageIds: ["12345"],
     spaceKey: "SPACE_A",
   },
-  confluenceUpdateSummaryJob: {
-    rootPageIds: ["23456"],
-    spaceKey: "SPACE_B",
-  },
   confluenceCreateNotifyJob: {
     rootPageIds: ["34567"],
     spaceKey: "SPACE_C",

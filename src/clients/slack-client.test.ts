@@ -18,7 +18,7 @@ describe("getSlackClient", () => {
     it("指定されたキーに対応する SlackClient を返す", () => {
       const webhookUrls = JSON.stringify({
         "update-notify": "https://hooks.slack.com/services/AAA",
-        "update-summary": "https://hooks.slack.com/services/BBB",
+        "create-notify": "https://hooks.slack.com/services/BBB",
       });
       getEnvVariableSpy.mockImplementation((key: string) => {
         if (key === "SLACK_WEBHOOK_URLS") return webhookUrls;

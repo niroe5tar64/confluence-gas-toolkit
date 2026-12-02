@@ -54,9 +54,9 @@ describe("sendSlackException", () => {
 
   it("targetKey を指定して getSlackClient を呼び出す", async () => {
     const error = new Error("test error");
-    await sendSlackException(error, "update-summary");
+    await sendSlackException(error, "create-notify");
 
-    expect(getSlackClientSpy).toHaveBeenCalledWith("update-summary");
+    expect(getSlackClientSpy).toHaveBeenCalledWith("create-notify");
   });
 
   it("targetKey を省略すると DEFAULT を使用する", async () => {

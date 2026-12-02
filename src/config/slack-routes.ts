@@ -6,6 +6,5 @@ import type { ClientKey, JobName } from "~/types";
  */
 export const SLACK_ROUTE: Record<JobName, ClientKey> = {
   confluenceUpdateNotifyJob: "update-notify",
-  confluenceUpdateSummaryJob: "update-summary",
   confluenceCreateNotifyJob: "create-notify",
 };

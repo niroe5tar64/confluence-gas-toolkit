@@ -1,9 +1,8 @@
 # アーキテクチャガイド
 
-このドキュメントでは、confluence-gas-toolkit の設計思想とアーキテクチャについて説明します。現在は以下の 3 つのジョブを提供します。
+このドキュメントでは、confluence-gas-toolkit の設計思想とアーキテクチャについて説明します。現在は以下の 2 つのジョブを提供します。
 
 - ページ更新の個別通知 (`confluenceUpdateNotifyJob`)
-- ページ更新のサマリー通知 (`confluenceUpdateSummaryJob`)
 - ページ新規作成の個別通知 (`confluenceCreateNotifyJob`)
 
 ## 概要
@@ -23,8 +22,8 @@ confluence-gas-toolkit は、Confluence Server/Data Center のページ更新を
 │                    src/use-case/                        │
 │                  (Job Orchestration)                    │
 │  ┌─────────────────────┐  ┌─────────────────────┐       │
-│  │ confluence-update-  │  │ confluence-update-  │       │
-│  │ notify-job.ts       │  │ summary-job.ts      │       │
+│  │ confluence-update-  │  │ confluence-create-  │       │
+│  │ notify-job.ts       │  │ notify-job.ts       │       │
 │  └─────────────────────┘  └─────────────────────┘       │
 └─────────────────────────────────────────────────────────┘
                            │
@@ -72,7 +71,6 @@ confluence-gas-toolkit は、Confluence Server/Data Center のページ更新を
 | ファイル | 責務 |
 |---------|------|
 | `confluence-update-notify-job.ts` | ページ更新を個別に Slack 通知 |
-| `confluence-update-summary-job.ts` | ページ更新をサマリー形式で通知 |
 | `confluence-create-notify-job.ts` | ページ新規作成を個別に Slack 通知 |
 
 ### サービス (`src/services/`)
@@ -188,7 +186,7 @@ return PropertiesService.getScriptProperties().getProperty(key);
 
 | 環境 | 保存先 |
 |------|--------|
-| GAS | Script Properties（ジョブデータ用キー: `JOB_DATA_UPDATE_NOTIFY`, `JOB_DATA_CREATE_NOTIFY`, `JOB_DATA_SUMMARY`） |
+| GAS | Script Properties（ジョブデータ用キー: `JOB_DATA_UPDATE_NOTIFY`, `JOB_DATA_CREATE_NOTIFY`） |
 | ローカル | リポジトリ直下の `data/*.json` ファイル（環境別ディレクトリ `confluence-gas-toolkit/dev` または `prod`） |
 
 > **Note**: ジョブデータ（前回ポーリング日時など）は GAS 上では Script Properties に保存するため、Drive 権限は不要です。
@@ -211,14 +209,6 @@ return PropertiesService.getScriptProperties().getProperty(key);
 3. 変更ページから「新規作成」を抽出（`version.number === 1` または `history.createdDate`）
 4. 作成日時順にソートして Slack へ送信
 5. 最新更新日時を保存（`data/confluence-create-notify-job.json`）
-
-### ページ更新（サマリー通知）
-
-1. 初回実行時は全ページの版数を初期化して保存
-2. 以降は前回タイムスタンプ以降の変更ページを取得
-3. 変更箇所をまとめてサマリーペイロードを生成
-4. Slack へ送信
-5. 最新版の情報とタイムスタンプを保存（`data/confluence-summary-job.json`）
 
 ## 拡張ポイント
 

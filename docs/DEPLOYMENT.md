@@ -115,7 +115,7 @@ bun run build
 
     | 項目 | 設定値 |
     |------|--------|
-    | 実行する関数 | `confluenceUpdateNotifyJob`、`confluenceUpdateSummaryJob`、`confluenceCreateNotifyJob` など |
+    | 実行する関数 | `confluenceUpdateNotifyJob`、`confluenceCreateNotifyJob` など |
     | 実行するデプロイ | 「Head」 |
     | イベントのソース | 「時間主導型」 |
     | 時間ベースのトリガーのタイプ | 「分ベースのタイマー」 |
@@ -128,7 +128,6 @@ bun run build
 | 関数名 | 説明 |
 |--------|------|
 | `confluenceUpdateNotifyJob` | ページ更新を個別に Slack 通知 |
-| `confluenceUpdateSummaryJob` | ページ更新をサマリー形式で Slack 通知 |
 | `confluenceCreateNotifyJob` | 新規作成ページを Slack 通知 |
 
 ### トリガー設定のベストプラクティス
@@ -156,7 +155,7 @@ GAS 環境では環境変数の代わりに Script Properties を使用します
 
 > **注記**: `SLACK_WEBHOOK_URLS` は JSON 形式で以下のように設定します：
 > ```json
-> {"update-notify":"https://hooks.slack.com/...","update-summary":"https://hooks.slack.com/...","create-notify":"https://hooks.slack.com/..."}
+> {"update-notify":"https://hooks.slack.com/...","create-notify":"https://hooks.slack.com/..."}
 > ```
 
 ## デプロイの確認

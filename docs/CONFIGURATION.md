@@ -82,7 +82,6 @@ GAS 環境では Script Properties で環境変数を設定します。
 ```json
 {
   "confluenceUpdateNotifyJob": { "rootPageIds": ["12345"], "spaceKey": "SPACE_A" },
-  "confluenceUpdateSummaryJob": { "rootPageIds": ["23456"], "spaceKey": "SPACE_B" },
   "confluenceCreateNotifyJob": { "rootPageIds": ["34567"], "spaceKey": "SPACE_C" }
 }
 ```
@@ -122,8 +121,7 @@ cp src/config/confluence-page-configs.sample.ts src/config/confluence-page-confi
 ```json
 {
   "update-notify": "https://hooks.slack.com/services/AAA",
-  "update-summary": "https://hooks.slack.com/services/BBB",
-  "create-notify": "https://hooks.slack.com/services/CCC"
+  "create-notify": "https://hooks.slack.com/services/BBB"
 }
 ```
 

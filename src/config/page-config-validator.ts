@@ -24,11 +24,7 @@ export function isPageConfigRecord(value: unknown): value is Record<JobName, Pag
     return false;
   }
   const record = value as Record<string, unknown>;
-  const jobNames: JobName[] = [
-    "confluenceUpdateNotifyJob",
-    "confluenceUpdateSummaryJob",
-    "confluenceCreateNotifyJob",
-  ];
+  const jobNames: JobName[] = ["confluenceUpdateNotifyJob", "confluenceCreateNotifyJob"];
   return jobNames.every((jobName) => jobName in record && isPageConfig(record[jobName]));
 }
 

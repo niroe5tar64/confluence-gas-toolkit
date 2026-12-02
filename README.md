@@ -5,7 +5,6 @@
 ## 🛠 主な機能
 
 - Confluence ページ更新の個別通知
-- Confluence ページ更新のサマリー通知（週次など定期実行向け）
 - Confluence ページ新規作成の個別通知
 
 ## 💻 セットアップ方法（Getting Started）
@@ -151,7 +150,6 @@ src/
 ├── types/                # TypeScript 型定義
 ├── use-case/             # ジョブオーケストレーション
 │   ├── confluence-update-notify-job.ts   # 更新個別通知
-│   ├── confluence-update-summary-job.ts  # 更新サマリー通知
 │   └── confluence-create-notify-job.ts   # 新規作成通知
 └── utils/                # ユーティリティ
 ```

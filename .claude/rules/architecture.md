@@ -11,7 +11,6 @@ paths:
 src/index.ts        → GASエントリーポイント（exportのみ）
 src/use-case/       → ジョブオーケストレーション
   ├─ confluence-update-notify-job.ts → 更新個別通知
-  ├─ confluence-update-summary-job.ts → 更新サマリー通知
   └─ confluence-create-notify-job.ts → 新規作成通知
 src/services/       → ビジネスロジック
   ├─ confluence/    → Confluence API連携 & ページネーション
@@ -61,7 +60,6 @@ if (isLocalEnvironment()) {
 
 - 更新個別通知: スケジュール判定 → 変更ページ取得 → Slack送信 → タイムスタンプ更新
 - 新規作成通知: スケジュール判定 → 変更ページから新規作成のみ抽出 → Slack送信 → タイムスタンプ更新
-- 更新サマリー通知: 初回は全ページの版数を初期化 → 変更分をまとめてSlack送信 → 版数とタイムスタンプを保存
 
 ## 拡張時の注意
 
