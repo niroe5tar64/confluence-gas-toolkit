@@ -72,32 +72,3 @@ export async function fetchRecentChanges(
 
   return { ...searchPages, results: searchResults };
 }
-
-/**
- * Confluence のすべてのページを取得するサービス関数。
- *
- * Confluence API を使用して、すべてのページを取得します。
- * ページが複数に分割されている場合、ページネーションを処理してすべての結果を統合します。
- *
- * @param {JobName} jobName - ジョブ名（ジョブ固有の設定を使用）
- * @returns {Promise<Confluence.SearchPage>} - すべてのページを含む `Confluence.SearchPage` オブジェクト。
- *
- * @throws {Error} - API リクエストに失敗した場合にエラーをスローします。
- */
-export async function fetchAllPages(jobName: JobName): Promise<Confluence.SearchPage> {
-  const client = getConfluenceClient(jobName);
-  const searchPages = await client.getSearchPage({
-    option: { expand: "version", limit: 100, start: 0 },
-  });
-  // 検索結果が複数ページに渡る場合、すべてのページをループで取得する
-  let searchResults = searchPages.results;
-  let nextEndpoint = searchPages._links?.next;
-  while (nextEndpoint) {
-    await sleep(400);
-    const nextPages = await fetchConfluenceApi<Confluence.SearchPage>(nextEndpoint, jobName);
-    // 結果を蓄積
-    searchResults = [...searchResults, ...nextPages.results];
-    nextEndpoint = nextPages._links?.next;
-  }
-  return { ...searchPages, results: searchResults };
-}
