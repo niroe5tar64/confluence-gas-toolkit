@@ -1,5 +1,6 @@
 import { describe, expect, it, spyOn } from "bun:test";
-import type { JobExecutableCondition, JobName } from "~/types";
+import { jobExecutionPolicy } from "~/config";
+import type { JobExecutableCondition } from "~/types";
 import { isJobExecutionAllowed, isJobExecutionTime } from "./job-execution-check";
 
 const OriginalDate = Date;
@@ -234,8 +235,23 @@ describe("isJobExecutionAllowed", () => {
 
   describe("ポリシーが未定義のジョブ", () => {
     it("should return true for a job without policy", () => {
-      // ポリシー未定義のジョブは常に実行可能
-      expect(isJobExecutionAllowed("undefinedPolicyJob" as JobName)).toBe(true);
+      // ポリシー未定義のジョブは常に実行可能（時間外の土曜日でも true になることを確認）
+      const mockDate = new Date("2024-01-20T12:00:00");
+      const dateSpy = spyOn(globalThis, "Date" as unknown as "Date").mockImplementation(((
+        ...args: ConstructorParameters<DateConstructor>
+      ) =>
+        args[0] === undefined
+          ? new OriginalDate(mockDate)
+          : new OriginalDate(...args)) as unknown as DateConstructor);
+      const originalPolicy = jobExecutionPolicy.confluenceCreateNotifyJob;
+      delete jobExecutionPolicy.confluenceCreateNotifyJob;
+
+      try {
+        expect(isJobExecutionAllowed("confluenceCreateNotifyJob")).toBe(true);
+      } finally {
+        jobExecutionPolicy.confluenceCreateNotifyJob = originalPolicy;
+        dateSpy.mockRestore();
+      }
     });
   });
 });

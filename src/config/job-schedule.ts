@@ -1,4 +1,4 @@
-import type { JobExecutionRule } from "~/types";
+import type { JobExecutionRule, JobName } from "~/types";
 
 /**
  * ジョブの実行ポリシーを定義するオブジェクト。
@@ -6,7 +6,9 @@ import type { JobExecutionRule } from "~/types";
  * 各ジョブに対して、実行可能な条件（曜日や時間帯など）を設定します。
  * この設定はスケジューラーがジョブを実行する際のルールとして使用されます。
  *
- * @type {Record<string, JobExecutionRule>}
+ * ポリシーを定義しないジョブは常に実行可能として扱われます。
+ *
+ * @type {Partial<Record<JobName, JobExecutionRule>>}
  *
  * @property {string} name - ジョブの名前。
  * @property {string} description - ジョブの説明。
@@ -15,7 +17,7 @@ import type { JobExecutionRule } from "~/types";
  *   - `startHour`: 実行可能な開始時刻（24時間制）。
  *   - `endHour`: 実行可能な終了時刻（24時間制）。
  */
-export const jobExecutionPolicy: Record<string, JobExecutionRule> = {
+export const jobExecutionPolicy: Partial<Record<JobName, JobExecutionRule>> = {
   confluenceUpdateNotifyJob: {
     name: "Confluence更新通知JOBの設定",
     description: "平日 8:00 ~ 19:00",

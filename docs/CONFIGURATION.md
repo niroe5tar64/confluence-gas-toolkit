@@ -143,7 +143,7 @@ cp src/config/slack-messages.sample.ts src/config/slack-messages.prod.ts
 ### 設定例
 
 ```typescript
-export const jobExecutionPolicy: Record<string, JobExecutionRule> = {
+export const jobExecutionPolicy: Partial<Record<JobName, JobExecutionRule>> = {
   confluenceUpdateNotifyJob: {
     name: "Confluence更新通知JOBの設定",
     description: "平日 8:00 ~ 19:00",

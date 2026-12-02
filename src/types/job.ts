@@ -18,12 +18,9 @@ export type JobDataFileName =
 
 export type ClientKey = "update-notify" | "create-notify";
 
-export type JobData = JobDataForUpdateJob;
-export interface JobDataBase {
+export interface JobData {
   timestamp: string;
 }
-
-export type JobDataForUpdateJob = JobDataBase;
 
 // JobData型かどうかを判定するType Guard関数
 // biome-ignore lint/suspicious/noExplicitAny: JSONパース結果の型が不定のため

@@ -2,14 +2,14 @@ import { describe, expect, it } from "bun:test";
 import { isJobData } from "./job";
 
 describe("isJobData", () => {
-  describe("JobDataForUpdateJob（基本形）", () => {
-    it("should return true for valid JobDataForUpdateJob", () => {
-      // 基本的な JobDataForUpdateJob 形式
+  describe("JobData（基本形）", () => {
+    it("should return true for valid JobData", () => {
+      // 基本的な JobData 形式
       const data = { timestamp: "2024-01-15T00:00:00Z" };
       expect(isJobData(data)).toBe(true);
     });
 
-    it("should return true for JobDataForUpdateJob with extra properties", () => {
+    it("should return true for JobData with extra properties", () => {
       // 追加のプロパティがあっても true
       const data = { timestamp: "2024-01-15T00:00:00Z", extra: "value" };
       expect(isJobData(data)).toBe(true);
